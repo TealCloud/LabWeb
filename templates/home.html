@@ -1,0 +1,186 @@
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <!-- 必须的 meta 标签 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 的 CSS 文件 -->
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/site.css') }}" rel="stylesheet">
+
+    <!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+    <script src="{{ url_for('static', filename='js/bootstrap.min.js') }}" defer></script>
+
+    <title>GPU 状态 · LabWeb</title>
+    <style>
+      .member-group {
+        display: grid;
+        grid-template-columns: minmax(8rem, 1fr) minmax(0, 5fr);
+        border-top: 1px solid #dee2e6;
+      }
+      .member-group:last-child {
+        border-bottom: 1px solid #dee2e6;
+      }
+      .member-label,
+      .member-name {
+        padding: 0.75rem;
+      }
+      .member-list {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(9rem, 1fr));
+        overflow-x: auto;
+      }
+      .member-group:hover {
+        background-color: #f2f2f2;
+      }
+      @media (max-width: 576px) {
+        .member-group {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    {% include '_navbar.html' %}
+
+    <main class="container theme-showcase page-content">
+
+      <!-- GPU Stastic Info -->
+      <div class="row row-cols-2 row-cols-lg-4 g-3 mb-4">
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ data['total_machine_num'] }}</h5>
+              <p class="card-text">Total Machines</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ data['total_gpu_num'] }}</h5>
+              <p class="card-text">Total GPUs</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ member_count }}</h5>
+              <p class="card-text">Current Lab Member</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ data['date_time'] }}</h5>
+              <p class="card-text">Last Update Time</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Machine Info -->
+      {% for machine in data['machine_list'] %}
+      <p>
+        <button type="button" class="btn btn-primary">{{ machine['nick'] }}</button>
+        <button type="button" class="btn btn-light">Using {{ machine['total_gpu_num'] - machine['free_gpu_num'] }} / {{ machine['total_gpu_num'] }}</button>
+        <button type="button" class="btn machine-members-toggle" data-bs-toggle="collapse" data-bs-target="#machine-members-{{ loop.index }}" aria-expanded="false" aria-controls="machine-members-{{ loop.index }}">本机用户</button>
+
+        {% if machine['total_gpu_num'] == 0 %}
+        <span class="badge bg-danger">Machine Disconnected</span>
+        {% endif %}
+      </p>
+
+      <div class="collapse" id="machine-members-{{ loop.index }}">
+        <div class="border-bottom pb-2 mb-3">
+          <p class="mb-0">
+            本机实验室成员：
+            {% if machine['member_query_ok'] %}
+              {% if machine['member_names'] %}
+                {{ machine['member_names'] | join('、') }}
+              {% else %}
+                暂无
+              {% endif %}
+            {% else %}
+              未获取
+            {% endif %}
+          </p>
+        </div>
+      </div>
+
+      <!-- Single GPU Info -->
+      {% if machine['total_gpu_num'] != 0 %}
+      <div class="table-responsive mb-3">
+      <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th scope="col" class="col-1">No.</th>
+          <th scope="col" class="col-3">Name</th>
+          <th scope="col" class="col-1">Temp.</th>
+          <th scope="col" class="col-1">Load</th>
+          <th scope="col" class="col-2">Mem. Used</th>
+          <th scope="col" class="col-2"></th>
+          <th scope="col" class="col-2">Using User</th>
+        </tr>
+      </thead>
+      <tbody>
+      {% for gpu in machine['gpu_list'] %}
+      <tr>
+        <td>{{ gpu['card_no'] }}</td>
+        <td>{{ gpu['card_name'] }}</td>
+        <td>{{ gpu['temperature'] }} 'C</td>
+        <td>{{ gpu['load'] }} %</td>
+        <td>
+          <div class="progress">
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" style="width: {{ gpu['memory_used'] / gpu['memory_total'] * 100 }}%;">
+            </div>
+          </div>
+        </td>
+        <td>{{ gpu['memory_used'] }} / {{ gpu['memory_total'] }} MB</td>
+        <td>{{ gpu['using_user'] }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+      </table>
+      </div>
+      {% endif %}
+      {% else %}
+      <p class="text-muted">尚未配置监控服务器。</p>
+      {% endfor %}
+
+      <!-- Members Stastic Info -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Lab Members</h5>
+              {% for group in member_groups %}
+              <div class="member-group" data-student-group>
+                <div class="member-label">{{ group['label'] }}</div>
+                <div class="member-list">
+                  {% for member in group['members'] %}
+                  <div class="member-name">{{ member['username'] }}: {{ member['name'] }}</div>
+                  {% endfor %}
+                </div>
+              </div>
+              {% else %}
+              <p class="text-muted mb-0">尚未配置成员。</p>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div><br>
+    </main>
+
+  </body>
+</html>

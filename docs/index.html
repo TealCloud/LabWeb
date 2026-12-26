@@ -1,0 +1,313 @@
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <!-- 必须的 meta 标签 -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 的 CSS 文件 -->
+    <link href="static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="static/css/site.css" rel="stylesheet">
+
+    <!-- 最新的 Bootstrap 核心 JavaScript 文件 -->
+    <script src="static/js/bootstrap.min.js" defer></script>
+
+    <title>GPU 状态 · LabWeb</title>
+    <style>
+      .member-group {
+        display: grid;
+        grid-template-columns: minmax(8rem, 1fr) minmax(0, 5fr);
+        border-top: 1px solid #dee2e6;
+      }
+      .member-group:last-child {
+        border-bottom: 1px solid #dee2e6;
+      }
+      .member-label,
+      .member-name {
+        padding: 0.75rem;
+      }
+      .member-list {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(9rem, 1fr));
+        overflow-x: auto;
+      }
+      .member-group:hover {
+        background-color: #f2f2f2;
+      }
+      @media (max-width: 576px) {
+        .member-group {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <nav class="navbar navbar-dark bg-dark sticky-top" aria-label="主导航">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="index.html">LabWeb</a>
+    <div class="page-nav">
+      <a class="page-nav-link active"
+         href="index.html" aria-current="page">
+        实验室资源
+      </a>
+      <a class="page-nav-link"
+         href="storage.html">
+        共享文件夹
+      </a>
+      <a class="page-nav-link"
+         href="usage.html">
+        GPU 使用记录
+      </a>
+    </div>
+    <span class="badge rounded-pill bg-secondary">模拟数据</span>
+  </div>
+</nav>
+
+    <main class="container theme-showcase page-content">
+
+      <!-- GPU Stastic Info -->
+      <div class="row row-cols-2 row-cols-lg-4 g-3 mb-4">
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">3</h5>
+              <p class="card-text">Total Machines</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">4</h5>
+              <p class="card-text">Total GPUs</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">4</h5>
+              <p class="card-text">Current Lab Member</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title">2025-01-30 14:30</h5>
+              <p class="card-text">Last Update Time</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Machine Info -->
+      
+      <p>
+        <button type="button" class="btn btn-primary">GPU Demo 01</button>
+        <button type="button" class="btn btn-light">Using 1 / 2</button>
+        <button type="button" class="btn machine-members-toggle" data-bs-toggle="collapse" data-bs-target="#machine-members-1" aria-expanded="false" aria-controls="machine-members-1">本机用户</button>
+
+        
+      </p>
+
+      <div class="collapse" id="machine-members-1">
+        <div class="border-bottom pb-2 mb-3">
+          <p class="mb-0">
+            本机实验室成员：
+            
+              
+                示例成员甲、示例成员乙
+              
+            
+          </p>
+        </div>
+      </div>
+
+      <!-- Single GPU Info -->
+      
+      <div class="table-responsive mb-3">
+      <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th scope="col" class="col-1">No.</th>
+          <th scope="col" class="col-3">Name</th>
+          <th scope="col" class="col-1">Temp.</th>
+          <th scope="col" class="col-1">Load</th>
+          <th scope="col" class="col-2">Mem. Used</th>
+          <th scope="col" class="col-2"></th>
+          <th scope="col" class="col-2">Using User</th>
+        </tr>
+      </thead>
+      <tbody>
+      
+      <tr>
+        <td>0</td>
+        <td>NVIDIA RTX 4090</td>
+        <td>64 'C</td>
+        <td>82 %</td>
+        <td>
+          <div class="progress">
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" style="width: 74.66210714867285%;">
+            </div>
+          </div>
+        </td>
+        <td>18340 / 24564 MB</td>
+        <td>demo01</td>
+      </tr>
+      
+      <tr>
+        <td>1</td>
+        <td>NVIDIA RTX 4090</td>
+        <td>37 'C</td>
+        <td>0 %</td>
+        <td>
+          <div class="progress">
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" style="width: 0.0%;">
+            </div>
+          </div>
+        </td>
+        <td>0 / 24564 MB</td>
+        <td></td>
+      </tr>
+      
+      </tbody>
+      </table>
+      </div>
+      
+      
+      <p>
+        <button type="button" class="btn btn-primary">GPU Demo 02</button>
+        <button type="button" class="btn btn-light">Using 1 / 2</button>
+        <button type="button" class="btn machine-members-toggle" data-bs-toggle="collapse" data-bs-target="#machine-members-2" aria-expanded="false" aria-controls="machine-members-2">本机用户</button>
+
+        
+      </p>
+
+      <div class="collapse" id="machine-members-2">
+        <div class="border-bottom pb-2 mb-3">
+          <p class="mb-0">
+            本机实验室成员：
+            
+              
+                示例成员乙、示例成员丙、示例成员丁
+              
+            
+          </p>
+        </div>
+      </div>
+
+      <!-- Single GPU Info -->
+      
+      <div class="table-responsive mb-3">
+      <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th scope="col" class="col-1">No.</th>
+          <th scope="col" class="col-3">Name</th>
+          <th scope="col" class="col-1">Temp.</th>
+          <th scope="col" class="col-1">Load</th>
+          <th scope="col" class="col-2">Mem. Used</th>
+          <th scope="col" class="col-2"></th>
+          <th scope="col" class="col-2">Using User</th>
+        </tr>
+      </thead>
+      <tbody>
+      
+      <tr>
+        <td>0</td>
+        <td>NVIDIA L40S</td>
+        <td>58 'C</td>
+        <td>61 %</td>
+        <td>
+          <div class="progress">
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" style="width: 52.7915255708952%;">
+            </div>
+          </div>
+        </td>
+        <td>24320 / 46068 MB</td>
+        <td>demo02, demo03</td>
+      </tr>
+      
+      <tr>
+        <td>1</td>
+        <td>NVIDIA L40S</td>
+        <td>35 'C</td>
+        <td>0 %</td>
+        <td>
+          <div class="progress">
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" style="width: 0.0%;">
+            </div>
+          </div>
+        </td>
+        <td>0 / 46068 MB</td>
+        <td></td>
+      </tr>
+      
+      </tbody>
+      </table>
+      </div>
+      
+      
+      <p>
+        <button type="button" class="btn btn-primary">GPU Demo 03</button>
+        <button type="button" class="btn btn-light">Using 0 / 0</button>
+        <button type="button" class="btn machine-members-toggle" data-bs-toggle="collapse" data-bs-target="#machine-members-3" aria-expanded="false" aria-controls="machine-members-3">本机用户</button>
+
+        
+        <span class="badge bg-danger">Machine Disconnected</span>
+        
+      </p>
+
+      <div class="collapse" id="machine-members-3">
+        <div class="border-bottom pb-2 mb-3">
+          <p class="mb-0">
+            本机实验室成员：
+            
+              未获取
+            
+          </p>
+        </div>
+      </div>
+
+      <!-- Single GPU Info -->
+      
+      
+
+      <!-- Members Stastic Info -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Lab Members</h5>
+              
+              <div class="member-group" data-student-group>
+                <div class="member-label">示例分组</div>
+                <div class="member-list">
+                  
+                  <div class="member-name">demo01: 示例成员甲</div>
+                  
+                  <div class="member-name">demo02: 示例成员乙</div>
+                  
+                  <div class="member-name">demo03: 示例成员丙</div>
+                  
+                  <div class="member-name">demo04: 示例成员丁</div>
+                  
+                </div>
+              </div>
+              
+            </div>
+          </div>
+        </div>
+      </div><br>
+    </main>
+
+  </body>
+</html>

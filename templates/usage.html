@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/site.css') }}" rel="stylesheet">
+    <title>GPU 使用记录 · LabWeb</title>
+  </head>
+  <body>
+    {% include '_navbar.html' %}
+
+    <main class="container theme-showcase page-content">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h1 class="h5 card-title">近 30 天 GPU 使用排行</h1>
+          <p class="card-text mb-0">
+            {{ period_start }} 至 {{ period_end }}。每次采样中，每张正在使用的 GPU 为对应成员计 10 分。
+          </p>
+        </div>
+      </div>
+
+      {% if incomplete %}
+      <div class="alert alert-warning" role="alert">
+        部分日期的记录无法读取，当前排名可能不完整，请检查服务日志。
+      </div>
+      {% endif %}
+
+      <div class="card">
+        <div class="table-responsive usage-table-wrap">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th scope="col">排名</th>
+                <th scope="col">姓名</th>
+                <th scope="col">用户名</th>
+                <th scope="col">近 30 天积分</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for member in rankings %}
+              <tr>
+                <td>{{ member['rank'] }}</td>
+                <td>{{ member['name'] }}</td>
+                <td>{{ member['username'] }}</td>
+                <td>{{ member['points'] }}</td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="4" class="text-center text-muted py-4">暂无成员记录</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

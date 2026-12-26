@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/site.css') }}" rel="stylesheet">
+    <title>共享文件夹 · LabWeb</title>
+  </head>
+  <body>
+    {% include '_navbar.html' %}
+    
+    <main class="container theme-showcase page-content">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h1 class="h5 card-title">共享文件夹</h1>
+          <p class="card-text mb-0">
+            {% if preview %}
+            静态预览中的共享文件夹为空。上传与下载功能可在 Flask 服务中使用。
+            {% else %}
+            文件按修改时间排序。你可以上传和下载文件，删除或修改请联系管理员。
+            {% endif %}
+          </p>
+        </div>
+      </div>
+
+      {% if upload_status == 'ok' %}
+        <div class="alert alert-success" role="status">文件上传成功。</div>
+      {% elif upload_status == 'exists' %}
+        <div class="alert alert-warning" role="alert">此目录已有同名文件，未覆盖原文件。</div>
+      {% elif upload_status == 'invalid' %}
+        <div class="alert alert-warning" role="alert">请选择有效的文件后再上传。</div>
+      {% elif upload_status == 'failed' %}
+        <div class="alert alert-danger" role="alert">上传失败，请检查共享目录的写入权限或剩余空间。</div>
+      {% endif %}
+
+      {% if not preview %}
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+        {% if parent_path is not none %}
+          {% if parent_path %}
+            <a class="btn btn-outline-secondary" href="{{ url_for('shared_storage', path=parent_path) }}">返回上级</a>
+          {% else %}
+            <a class="btn btn-outline-secondary" href="{{ url_for('shared_storage') }}">返回上级</a>
+          {% endif %}
+        {% endif %}
+        <form class="ms-auto" action="{{ url_for('upload_shared_file', path=current_path) }}" method="post" enctype="multipart/form-data">
+          <input type="file" name="file" hidden required onchange="if (this.files.length) this.form.requestSubmit()">
+          <button class="btn btn-primary" type="button" onclick="this.form.elements['file'].click()">上传文件</button>
+        </form>
+      </div>
+      {% endif %}
+
+      <div class="card">
+        <div class="table-responsive storage-table-wrap">
+          <table class="table table-hover mb-0 storage-table">
+            <thead>
+              <tr>
+                <th scope="col">名称</th>
+                <th scope="col">类型</th>
+                <th scope="col">大小</th>
+                <th scope="col">修改时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for entry in entries %}
+              <tr>
+                <td class="storage-name">
+                  {% if entry['is_dir'] %}
+                    <span aria-hidden="true">📁</span>
+                    <a href="{{ url_for('shared_storage', path=entry['path']) }}">{{ entry['name'] }}</a>
+                  {% else %}
+                    <span aria-hidden="true">📄</span>
+                    <a href="{{ url_for('download_shared_file', path=entry['path']) }}" title="下载文件">{{ entry['name'] }}</a>
+                  {% endif %}
+                </td>
+                <td>{{ '文件夹' if entry['is_dir'] else '文件' }}</td>
+                <td>{{ entry['size'] }}</td>
+                <td>{{ entry['modified'] }}</td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="4" class="text-center text-muted py-4">此文件夹为空</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

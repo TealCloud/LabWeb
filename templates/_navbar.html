@@ -1,0 +1,20 @@
+<nav class="navbar navbar-dark bg-dark sticky-top" aria-label="主导航">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="{{ url_for('home') }}">LabWeb</a>
+    <div class="page-nav">
+      <a class="page-nav-link{% if active_page == 'gpu' %} active{% endif %}"
+         href="{{ url_for('home') }}"{% if active_page == 'gpu' %} aria-current="page"{% endif %}>
+        实验室资源
+      </a>
+      <a class="page-nav-link{% if active_page == 'storage' %} active{% endif %}"
+         href="{{ url_for('shared_storage') }}"{% if active_page == 'storage' %} aria-current="page"{% endif %}>
+        共享文件夹
+      </a>
+      <a class="page-nav-link{% if active_page == 'history' %} active{% endif %}"
+         href="{{ url_for('gpu_usage') }}"{% if active_page == 'history' %} aria-current="page"{% endif %}>
+        GPU 使用记录
+      </a>
+    </div>
+    {% if preview %}<span class="badge rounded-pill bg-secondary">模拟数据</span>{% endif %}
+  </div>
+</nav>

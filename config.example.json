@@ -1,0 +1,19 @@
+{
+  "machines": {
+    "示例服务器 01": {
+      "ip": "gpu-01.example.invalid",
+      "port": 22,
+      "username": "example_monitor",
+      "password_env": "LABGPU_EXAMPLE_SSH_PASSWORD"
+    }
+  },
+  "member_groups": [
+    {
+      "label": "示例分组",
+      "members": [
+        { "username": "example_user_01", "name": "示例成员甲" },
+        { "username": "example_user_02", "name": "示例成员乙" }
+      ]
+    }
+  ]
+}
